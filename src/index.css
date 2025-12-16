@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    
+    /* Primary - Sky Blue */
+    --primary: 199 89% 48%;
+    --primary-light: 199 92% 95%;
+    --primary-dark: 199 80% 35%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary */
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 10%;
+    
+    /* Muted */
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+    
+    /* Accent */
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 6% 10%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders & Inputs */
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 199 89% 48%;
+    
+    --radius: 0.5rem;
+    
+    /* Calendar specific */
+    --calendar-today: 199 89% 48%;
+    --calendar-selected: 199 89% 93%;
+    --calendar-hover: 240 5% 96%;
+    --calendar-adjacent: 240 4% 65%;
+    
+    /* Event colors */
+    --event-blue: 217 91% 60%;
+    --event-green: 142 71% 45%;
+    --event-red: 0 84% 60%;
+    --event-yellow: 45 93% 47%;
+    --event-purple: 262 83% 58%;
+    --event-pink: 330 81% 60%;
+    --event-orange: 25 95% 53%;
+    --event-teal: 174 72% 40%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    
+    --primary: 199 89% 48%;
+    --primary-light: 199 50% 20%;
+    --primary-dark: 199 89% 60%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 5% 65%;
+    
+    --accent: 240 4% 16%;
+    --accent-foreground: 0 0% 98%;
+    
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+    --ring: 199 89% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .calendar-cell {
+    @apply relative min-h-[100px] p-2 border-r border-b border-border bg-card transition-colors duration-150;
+  }
+  
+  .calendar-cell:hover {
+    @apply bg-calendar-hover;
+  }
+  
+  .calendar-cell-today {
+    @apply bg-primary-light;
+  }
+  
+  .calendar-cell-selected {
+    @apply ring-2 ring-primary ring-inset;
+  }
+  
+  .calendar-cell-adjacent {
+    @apply bg-muted/50;
+  }
+  
+  .event-chip {
+    @apply text-xs px-2 py-1 rounded-md truncate cursor-pointer transition-all duration-150 hover:scale-[1.02] hover:shadow-sm;
+  }
+  
+  .time-slot {
+    @apply border-b border-border h-12 relative;
+  }
+  
+  .time-slot:hover {
+    @apply bg-calendar-hover;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-muted rounded-full;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full hover:bg-muted-foreground/50;
+  }
+  
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
